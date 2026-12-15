@@ -51,7 +51,402 @@ main{max-width:1160px;padding:14px}.home-shell{margin:6px 0 20px}
 .simple-recommend{font-size:13px;color:#66788d;margin:13px 1px 0}
 #examSetup{scroll-margin-top:10px;margin-top:0}
 @media(max-width:480px){.simple-nav{gap:14px}.simple-kpis{gap:6px}.simple-kpis>div{padding:11px 9px}.simple-kpis span{font-size:11px}.simple-kpis strong{font-size:20px}}
+
+/* Consistent Exam Setup form controls */
+#examSetup .setup-grid{display:grid;grid-template-columns:minmax(135px,1.15fr) minmax(135px,1.15fr) minmax(170px,1.55fr) minmax(115px,1fr) minmax(145px,1.1fr) minmax(120px,auto);gap:12px;align-items:end}
+#examSetup .setup-grid label{display:flex;flex-direction:column;gap:7px;margin:0;min-width:0;font-size:12px;line-height:1.25}
+#examSetup .setup-grid input,#examSetup .setup-grid select{box-sizing:border-box;width:100%!important;min-width:0;height:44px;min-height:44px;padding:9px 12px;margin:0;font:inherit;font-size:14px;border-radius:7px}
+#examSetup .setup-grid #start{box-sizing:border-box;height:44px;min-height:44px;margin:0;padding:0 16px;white-space:nowrap;align-self:end}
+#examSetup .setup-grid #specificWrap{grid-column:1/-1;max-width:420px}
+@media(max-width:1100px){#examSetup .setup-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){#examSetup .setup-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 10px}#examSetup .setup-grid label:nth-child(3){grid-column:1/-1}#examSetup .setup-grid #start{grid-column:1/-1;width:100%}#examSetup .setup-grid #specificWrap{grid-column:1/-1;max-width:none}}
  
+/* Minimal answer-status colors in Question Time Analysis */
+#timeRows tr.answer-correct td:nth-child(4){background:#e7f5ed;color:#176b42;font-weight:700}
+#timeRows tr.answer-wrong td:nth-child(4){background:#fdebec;color:#a52c37;font-weight:700}
+#timeRows tr.answer-unanswered td:nth-child(4){background:#fff3dc;color:#94600e;font-weight:700}
+#timeRows td.answer-status{border-left:3px solid transparent}
+#timeRows tr.answer-correct td.answer-status{border-left-color:#36a56a}
+#timeRows tr.answer-wrong td.answer-status{border-left-color:#dc6671}
+#timeRows tr.answer-unanswered td.answer-status{border-left-color:#dfa944}
+#timeRows td.time-slow{background:#fff1d6;color:#8c5b14}
+
+/* PASS / FAIL badge in Exam Result */
+#summary .exam-result-status{font-weight:800;border:1px solid transparent}
+#summary .exam-result-status.result-pass{background:#e6f5ec;color:#166a42;border-color:#b9e4cb}
+#summary .exam-result-status.result-fail{background:#fde9ec;color:#a32939;border-color:#f3bec6}
+ 
+/* Missing Cube: responsive isometric spatial-reasoning questions */
+.cube-puzzle{display:flex;justify-content:center;background:#f8fafc;border:1px solid #e5eaf1;border-radius:10px;padding:10px;margin:5px 0 15px}.cube-main-svg{display:block;width:min(100%,285px);height:auto;filter:drop-shadow(0 5px 7px #233d5b20)}.cube-choice{min-height:120px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px}.cube-option-svg{display:block;width:100%;max-width:135px;height:auto}.cube-choice .opt-letter{align-self:flex-start}.cube-choice.selected{background:#e6f1ff!important;color:#123b6c!important;border:2px solid #2b6dbd}.cube-solution{background:#eaf7ef;border:1px solid #c1e7cd;border-radius:10px;padding:12px;margin-top:14px}.cube-solution p{font-size:13px;color:#466656}.cube-solution .cube-option-svg{max-width:130px;margin:auto}
+ 
+ /* Missing Cube: prevent clipped silhouettes at every option size */
+.cube-choice{overflow:visible;min-width:0;min-height:150px}
+.cube-choice>span:last-child{display:flex;justify-content:center;align-items:center;width:100%;min-width:0;overflow:visible}
+.cube-option-svg{display:block;width:100%;max-width:180px;height:132px;overflow:visible;flex-shrink:1}
+.cube-main-svg{display:block;max-width:100%;width:310px;height:270px;overflow:visible}
+.cube-puzzle{overflow:visible;align-items:center}
+.cube-solution .cube-option-svg{width:160px;max-width:100%;height:140px}
+@media(max-width:480px){.cube-option-svg{max-width:150px;height:118px}.cube-choice{min-height:135px}}
+</style></head><body><header><h1>APTITUDE TEST SUITE</h1><div>Offline Web App · VBA Conversion</div></header><main><nav class="simple-nav" aria-label="Main navigation"><a href="#home">Home</a><a href="#examSetup">Practice</a><a href="#analytics">Analytics</a><a href="#historySection">History</a></nav><section id="home" class="simple-home"><h2>Start practicing</h2><div class="simple-kpis"><div><span>Total Exams</span><strong id="homeExams">0</strong></div><div><span>Average Accuracy</span><strong id="homeAccuracy">0.00%</strong></div><div><span>Pass Rate</span><strong id="homePass">0.00%</strong></div></div><p class="simple-recommend" id="homeRecommendation">Complete an exam to see your recommended pattern.</p></section><section id="examSetup" class="panel"><h2>Exam Setup</h2><div class="setup-grid"><label>Exam Type <select id="type"><option>Number Series</option><option>Arithmetic</option><option>Aircraft Turning</option><option>Deviation</option><option>Mixed Aptitude</option><option>Missing Cube</option></select></label><label>Difficulty Mode <select id="mode"><option value="Mixed">Mixed</option><option value="Easy">Easy</option><option value="Medium">Medium</option><option value="Hard">Hard</option></select></label><label>Pattern Practice <select id="patternGroup"><option value="all">All Patterns</option><option value="fraction">Fraction Only</option><option value="integer">Integer Only</option><option value="interleaved">Interleaved / Mixed Sequences</option><option value="power">Power, Square & Cube</option><option value="specific">Specific Pattern</option></select></label><label id="specificWrap" style="display:none">Select Pattern <select id="specificPattern"></select></label><label>Questions (1–30) <input id="count" type="number" min="1" max="30" value="30"></label><label>Seconds / Question <input id="perQuestion" type="number" min="1" max="3600" step="1" value="15"></label><button id="start">Start Exam</button></div><small>Difficulty Mode: Mixed randomly selects Easy, Medium, or Hard per question · Total time = Questions × Seconds / Question · Pass ≥ 70% · Data stored in this browser</small></section><section id="test" class="panel"><div class="exam-toolbar"><div class="metrics"><span>Type: <b id="examtype"></b></span><span>Time Remaining: <b id="timer">00:00:00</b></span><span>Answered: <b id="answered">0 / 0</b></span></div><button id="submit" type="button">Submit Exam</button></div><div id="questions" class="question-grid"></div></section><section id="result" class="panel"><h2>Exam Result</h2><div id="summary" class="metrics"></div><div class="phase-actions"><button id="retryWrong" type="button">Practice Wrong Patterns</button><span id="retryInfo"></span></div><h3>Question Time Analysis</h3><p class="hint">Active view time is measured while a question card is the most visible unanswered card and the tab is focused. Time pauses when the tab is hidden. It is an estimate, not a measure of thinking time.</p><div class="scroll"><table><thead><tr><th>No.</th><th>Category / Pattern</th><th>Difficulty</th><th>Answer</th><th>Active view time</th></tr></thead><tbody id="timeRows"></tbody></table></div></section><section id="analytics" class="panel"><h2>Performance Dashboard</h2><div id="overall" class="metrics"></div><div class="scroll"><table><thead><tr><th>Category</th><th>Exams</th><th>Average</th><th>Best</th><th>Worst</th><th>Pass Rate</th></tr></thead><tbody id="stats"></tbody></table></div></section><section class="panel"><h2>Pattern Performance</h2><p class="hint">Accuracy is calculated from saved question-level results. Exams completed before this update do not have question-level data.</p><div class="scroll"><table><thead><tr><th>Category</th><th>Pattern</th><th>Answered / Total</th><th>Correct</th><th>Accuracy</th><th>Avg Active View Time</th></tr></thead><tbody id="patternStats"></tbody></table></div></section><section id="historySection" class="panel"><h2>Save History</h2><button id="export">Export CSV</button><button id="backup">Backup JSON</button><label>Restore JSON <input id="restore" type="file" accept=".json,application/json"></label><button id="clear">Clear History</button><div class="scroll"><table><thead><tr><th>DateTime</th><th>ExamType</th><th>Questions</th><th>Correct</th><th>Wrong</th><th>Percent</th><th>Avg Time</th><th>Total Seconds</th><th>Result</th></tr></thead><tbody id="history"></tbody></table></div></section></main><script>
+(()=>{'use strict';const $=id=>document.getElementById(id),categories=['Number Series','Arithmetic','Aircraft Turning','Deviation','Mixed Aptitude','Missing Cube'],levels=['Easy','Medium','Hard'],letters='ABCDE',chars='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789@$%&#!';let history=[];try{const h=JSON.parse(localStorage.getItem('aptitude_history_v1')||'[]');if(Array.isArray(h))history=h}catch(e){}let exam=[],running=false,started=0,ticker=null,timeLimit=0,lastAnswerAt=0,lastWrong=[],visibilityObserver=null,visibleQuestions=new Set(),activeQuestion=-1,activeSince=0,examType='';const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[ri(0,a.length-1)],pct=x=>(100*x).toFixed(2)+'%',fmt=s=>{s=Math.max(0,Math.floor(s));return [Math.floor(s/3600),Math.floor(s/60)%60,s%60].map(x=>String(x).padStart(2,'0')).join(':')},avgfmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.floor(s%60)).padStart(2,'0'),node=(tag,text)=>{const n=document.createElement(tag);n.textContent=String(text);return n},cell=(tr,text)=>tr.appendChild(node('td',text)),persist=()=>{try{localStorage.setItem('aptitude_history_v1',JSON.stringify(history))}catch(e){alert('Browser storage unavailable. Please export a JSON backup.')}};
+const PATTERN_CATALOG = {"Easy": ["Increasing addition", "Decreasing series", "Geometric series", "Square numbers", "Cube numbers", "Odd numbers", "Even numbers", "Multiply and add", "Fraction numerator and denominator", "Unit fractions"], "Medium": ["Fibonacci", "Prime numbers", "Alternating differences", "Growing differences", "Triangular numbers", "Square plus constant", "Increasing multiplication", "Interleaved addition", "Fraction even denominators", "Fraction step three", "Fraction step two"], "Hard": ["Factorial", "Interleaved doubling", "Quadratic series", "Cubic series", "Cubic differences", "Alternating multiply and add", "Mixed multiply and add", "Mixed changing operators", "Difference of differences", "Powers", "Recursive", "Fraction doubling", "Fraction Fibonacci", "Interleaved A-B: Arithmetic + Geometric", "Interleaved A-B: Square + Cube", "Interleaved A-B: Fibonacci + Arithmetic", "Interleaved A-B-B: Arithmetic + Geometric", "Interleaved A-B-B: Cube + Square", "Interleaved A-B-B: Fibonacci + Cube", "Interleaved A-A-B: Square + Arithmetic", "Interleaved A-B-A-B: Cube + Geometric"]};
+function patternMatch(name,group,specific){
+if(group==='all')return true;
+if(group==='specific')return name===specific;
+if(group==='fraction')return /fraction/i.test(name);
+if(group==='integer')return !/fraction/i.test(name);
+if(group==='interleaved')return /interleaved|mixed|alternating/i.test(name);
+if(group==='power')return /cube|cubic|square|power/i.test(name);
+return true;
+}
+function updatePatternControls(){
+const type=$('type').value,mode=$('mode').value,group=$('patternGroup').value;
+$('patternGroup').disabled=type!=='Number Series';
+$('specificWrap').style.display=type==='Number Series'&&group==='specific'?'flex':'none';
+const select=$('specificPattern'),previous=select.value;
+select.replaceChildren();
+for(const difficulty of (mode==='Mixed'?levels:[mode])){
+for(const name of PATTERN_CATALOG[difficulty]){
+const option=node('option',difficulty+' · '+name);option.value=name;select.appendChild(option);
+}
+}
+if([...select.options].some(o=>o.value===previous))select.value=previous;
+}
+['type','mode','patternGroup'].forEach(id=>$(id).addEventListener('change',updatePatternControls));
+updatePatternControls();
+function series(d,patternGroup="all",specificPattern=""){
+const F=(n,k)=>`${n}/${k}`;
+const patterns={
+Easy:[
+['Increasing addition',()=>{let a=ri(1,20),k=ri(2,10);return [[0,1,2,3].map(i=>a+i*k),a+4*k,`Add ${k} each step.`]}],
+['Decreasing series',()=>{let k=ri(2,10),a=ri(45,100);return [[0,1,2,3].map(i=>a-i*k),a-4*k,`Subtract ${k} each step.`]}],
+['Geometric series',()=>{let a=ri(1,5),k=pick([2,3,4]);return [[0,1,2,3].map(i=>a*k**i),a*k**4,`Multiply by ${k} each step.`]}],
+['Square numbers',()=>{let n=ri(1,8);return [[0,1,2,3].map(i=>(n+i)**2),(n+4)**2,'Consecutive perfect squares.']}],
+['Cube numbers',()=>{let n=ri(1,4);return [[0,1,2,3].map(i=>(n+i)**3),(n+4)**3,'Consecutive cubes: n³, (n+1)³, ...']}],
+['Odd numbers',()=>{let n=ri(1,12)*2+1;return [[0,1,2,3].map(i=>n+2*i),n+8,'Add 2: consecutive odd numbers.']}],
+['Even numbers',()=>{let n=ri(1,12)*2;return [[0,1,2,3].map(i=>n+2*i),n+8,'Add 2: consecutive even numbers.']}],
+['Multiply and add',()=>{let a=ri(1,6),k=ri(1,4),v=[a];for(let i=0;i<4;i++)v.push(v.at(-1)*2+k);return [v.slice(0,4),v[4],`Multiply by 2, then add ${k}.`]}],
+['Fraction numerator and denominator',()=>{let n=ri(1,4);return [[0,1,2,3].map(i=>F(n+i,i+2)),F(n+4,6),'Numerator and denominator each increase by 1.']}],
+['Unit fractions',()=>{let n=ri(2,7);return [[0,1,2,3].map(i=>F(1,n+i)),F(1,n+4),'Numerator stays 1; denominator increases by 1.']}]
+],
+Medium:[
+['Fibonacci',()=>{let a=ri(1,3),b=ri(1,3),v=[a,b];for(let i=0;i<4;i++)v.push(v.at(-1)+v.at(-2));return [v.slice(0,5),v[5],'Each term is the sum of the previous two.']}],
+['Prime numbers',()=>{let p=[2,3,5,7,11,13,17,19,23,29,31,37,41,43,47],n=ri(0,7);return [p.slice(n,n+4),p[n+4],'Consecutive prime numbers.']}],
+['Alternating differences',()=>{let n=ri(1,10);return [[n,n+2,n+7,n+9],n+14,'Alternate +2 and +5.']}],
+['Growing differences',()=>{let n=ri(1,10);return [[n,n+2,n+6,n+12],n+20,'Differences are +2, +4, +6, +8.']}],
+['Triangular numbers',()=>{let n=ri(1,6),t=x=>x*(x+1)/2;return [[0,1,2,3,4].map(i=>t(n+i)),t(n+5),'Triangular numbers: add consecutive integers.']}],
+['Square plus constant',()=>{let c=ri(1,5),n=ri(1,4);return [[0,1,2,3].map(i=>(n+i)**2+c),(n+4)**2+c,`Consecutive squares plus ${c}.`]}],
+['Increasing multiplication',()=>{let a=ri(1,4),v=[a];for(let i=2;i<=5;i++)v.push(v.at(-1)*i);return [v.slice(0,4),v[4],'Multiply by 2, then 3, then 4, then 5.']}],
+['Interleaved addition',()=>{let a=ri(1,9),b=ri(15,25),v=[a,b,a+2,b+3,a+4,b+6];return [v.slice(0,6),a+6,'Odd positions increase by 2; even positions increase by 3.']}],
+['Fraction even denominators',()=>{let n=ri(1,3);return [[0,1,2,3].map(i=>F(n+i,2*(i+1))),F(n+4,10),'Numerator +1; denominator +2.']}],
+['Fraction step three',()=>{let n=ri(2,4);return [[0,1,2,3].map(i=>F(i+1,n+3*i)),F(5,n+12),'Numerator +1; denominator +3.']}],
+['Fraction step two',()=>{let n=ri(3,5);return [[0,1,2,3].map(i=>F(i+1,n+2*i)),F(5,n+8),'Numerator +1; denominator +2.']}]
+],
+Hard:[
+['Factorial',()=>{let n=ri(1,2),fact=x=>{let z=1;for(let i=2;i<=x;i++)z*=i;return z};return [[0,1,2,3,4].map(i=>fact(n+i)),fact(n+5),'Factorials: multiply by the next integer each time.']}],
+['Interleaved doubling',()=>{let a=ri(1,4),b=ri(5,9);return [[a,b,a*2,b*2,a*4,b*4],a*8,'Two interleaved sequences, each doubles.']}],
+['Quadratic series',()=>{let n=ri(1,5),c=ri(1,4),f=x=>x*x+2*x+c;return [[0,1,2,3,4].map(i=>f(n+i)),f(n+5),'Quadratic rule: n² + 2n + constant. Second differences are constant.']}],
+['Cubic series',()=>{let n=ri(1,4),c=ri(1,5),f=x=>x**3+c;return [[0,1,2,3].map(i=>f(n+i)),f(n+4),`Consecutive cubes plus ${c}; third differences are constant.`]}],
+['Cubic differences',()=>{let n=ri(1,3),f=x=>x**3+1;return [[0,1,2,3].map(i=>f(n+i)),f(n+4),'Each term is a consecutive cube plus 1.']}],
+['Alternating multiply and add',()=>{let a=ri(2,6),k=ri(2,5),v=[a];for(let i=0;i<4;i++)v.push(i%2===0?v.at(-1)*3:v.at(-1)+k);return [v.slice(0,4),v[4],`Alternate ×3 and +${k}.`]}],
+['Mixed multiply and add',()=>{let a=ri(2,6),k=ri(1,4),v=[a];for(let i=0;i<4;i++)v.push(v.at(-1)*2+k);return [v.slice(0,4),v[4],`Mixed operation: ×2 then +${k} each step.`]}],
+['Mixed changing operators',()=>{let a=ri(2,5),k=ri(2,5),v=[a];for(let i=0;i<5;i++)v.push(i%2===0?v.at(-1)+k:v.at(-1)*2);return [v.slice(0,5),v[5],`Alternate +${k} and ×2.`]}],
+['Difference of differences',()=>{let a=ri(1,10);return [[a,a+2,a+6,a+12,a+20],a+30,'Differences: +2, +4, +6, +8, +10.']}],
+['Powers',()=>{let n=ri(2,4);return [[1,2,3,4].map(i=>n**i),n**5,`Powers of ${n}: exponent increases by 1.`]}],
+['Recursive',()=>{let a=ri(2,5),v=[a];for(let i=0;i<5;i++)v.push(v.at(-1)*2+1);return [v.slice(0,5),v[5],'Each term = previous term ×2 +1.']}],
+['Fraction doubling',()=>{let n=ri(1,3);return [[1,2,4,8].map(k=>F(n*k,n*k+1)),F(n*16,n*16+1),'Numerator doubles; denominator is numerator +1.']}],
+['Fraction Fibonacci',()=>{let x=[1,1],y=[ri(2,4)];y.push(y[0]+1);for(let i=2;i<5;i++){x.push(x[i-1]+x[i-2]);y.push(y[i-1]+y[i-2])}return [[0,1,2,3].map(i=>F(x[i],y[i])),F(x[4],y[4]),'Numerators and denominators independently follow Fibonacci rules.']}]
+]};
+
+// Interleave independently generated sequences using repeating A/B schedules.
+const interleave=(schedule,kindA,kindB)=>()=>{
+const make=(kind)=>{
+const start=ri(1,6),step=ri(2,5),ratio=ri(2,3),base=ri(1,3);
+if(kind==='Arithmetic')return {at:i=>start+i*step,desc:`Arithmetic: start ${start}, +${step}`};
+if(kind==='Geometric')return {at:i=>start*ratio**i,desc:`Geometric: start ${start}, ×${ratio}`};
+if(kind==='Square')return {at:i=>(base+i)**2,desc:`Squares: (${base}+n)²`};
+if(kind==='Cube')return {at:i=>(base+i)**3,desc:`Cubes: (${base}+n)³`};
+if(kind==='Fibonacci'){const v=[start,step];for(let i=2;i<10;i++)v.push(v[i-1]+v[i-2]);return {at:i=>v[i],desc:`Fibonacci: starts ${start}, ${step}`}};
+return {at:i=>start+i*step,desc:'Arithmetic'};
+};
+const A=make(kindA),B=make(kindB),used={A:0,B:0},length=schedule.length===2?7:8,values=[];
+for(let i=0;i<length+1;i++){
+const label=schedule[i%schedule.length];
+const value=(label==='A'?A:B).at(used[label]++);
+values.push(value);
+}
+const answer=values.pop();
+return [values,answer,`Repeat ${schedule.join('–')}. A = ${A.desc}. B = ${B.desc}. Read each subsequence separately.`];
+};
+patterns.Hard.push(
+['Interleaved A-B: Arithmetic + Geometric',interleave(['A','B'],'Arithmetic','Geometric')],
+['Interleaved A-B: Square + Cube',interleave(['A','B'],'Square','Cube')],
+['Interleaved A-B: Fibonacci + Arithmetic',interleave(['A','B'],'Fibonacci','Arithmetic')],
+['Interleaved A-B-B: Arithmetic + Geometric',interleave(['A','B','B'],'Arithmetic','Geometric')],
+['Interleaved A-B-B: Cube + Square',interleave(['A','B','B'],'Cube','Square')],
+['Interleaved A-B-B: Fibonacci + Cube',interleave(['A','B','B'],'Fibonacci','Cube')],
+['Interleaved A-A-B: Square + Arithmetic',interleave(['A','A','B'],'Square','Arithmetic')],
+['Interleaved A-B-A-B: Cube + Geometric',interleave(['A','B','A','B'],'Cube','Geometric')]
+);
+const selected=patterns[d].filter(([name])=>patternMatch(name,patternGroup,specificPattern));
+if(!selected.length)throw Error('No patterns available for the selected difficulty. Choose another difficulty or pattern.');
+const [name,make]=pick(selected);const [values,answer,rule]=make();return {q:values.join(',')+',?',a:String(answer),pattern:name,explanation:rule,sequence:values};
+}
+function arithmetic(d){let x,y,z,q,a;if(d==='Easy'){x=ri(10,99);y=ri(10,99);if(ri(0,1)){q=`${x} + ${y} = ?`;a=x+y}else{q=`${Math.max(x,y)} - ${Math.min(x,y)} = ?`;a=Math.abs(x-y)}}else if(d==='Medium'){if(ri(0,1)){x=ri(10,99);y=ri(2,10);q=`${x} x ${y} = ?`;a=x*y}else{x=ri(5,24);y=ri(2,10);q=`${x*y} / ${y} = ?`;a=x}}else{if(ri(0,1)){x=ri(10,99);y=ri(10,99);q=`${x} x ${y} = ?`;a=x*y}else{x=ri(10,49);y=ri(2,11);z=ri(5,34);q=`${x} + ${y} x ${z} = ?`;a=x+y*z}}return {q,a:String(a)}}
+const arrows=['↑','↗','→','↘','↓','↙','←','↖'];function aircraft(d){const easy=['90R','180R','270R','360R','90L','180L','270L','360L'],medium=['450R','540R','630R','720R','450L','540L','630L','720L'],hard=[45,90,135,180,225,270,315,360].flatMap(n=>[n+'R',n+'L']);const turns=d==='Easy'?easy:d==='Medium'?medium:hard,start=d==='Hard'?ri(0,7):ri(0,3)*2,cmd=Array.from({length:4},()=>pick(turns)),answer=pick(d==='Hard'?hard:['90R','180R','90L','180L']),delta=t=>Number(t.slice(0,-1))/45*(t.endsWith('R')?1:-1),end=((start+[...cmd,answer].reduce((v,t)=>v+delta(t),0))%8+8)%8;return {q:`${arrows[start]} : ${cmd.join(', ')}, ? : ${arrows[end]}`,a:answer,turn:true}}
+function deviation(d){let len=d==='Easy'?10:d==='Medium'?12:14,min=d==='Easy'?0:d==='Medium'?1:2,max=d==='Easy'?3:d==='Medium'?4:6,s=Array.from({length:len},()=>pick(chars)),t=s.slice(),positions=new Set(),target=ri(min,max);while(positions.size<target)positions.add(ri(0,len-1));for(const p of positions){let c;do{c=pick(chars)}while(c===t[p]);t[p]=c}const diff=s.filter((v,i)=>v!==t[i]).length;return {q:s.join('')+' | '+t.join(''),a:['No-deviate','1 deviate','2 deviate','3 deviate'][diff]||'4 or more deviate',deviation:true}}
+
+// Missing Cube: isometric 2x2x2 puzzle, missing the shared top/front/right corner.
+// The three missing stickers have one logically consistent colour combination.
+const CUBE_PALETTE=['#e86d63','#4f89ce','#f0bf58','#5baa8b','#9d82d0','#e48a4c'];
+function missingCube(d){
+if(d==='Easy')return missingCubeEasy2x2();
+if(d==='Hard')return missingCubeTwoHoles();
+const size=3, corner=[2,0,2];
+const key=p=>p.join(',');
+const adjacent=(a,b)=>a.reduce((sum,v,i)=>sum+Math.abs(v-b[i]),0)===1;
+const region=[];
+for(let x=1;x<=2;x++)for(let y=0;y<=1;y++)for(let z=1;z<=2;z++)region.push([x,y,z]);
+const minCount=d==='Medium'?3:4,maxCount=d==='Medium'?3:4;
+function grow(n){let shape=[corner];while(shape.length<n){const pool=region.filter(p=>!shape.some(v=>key(v)===key(p))&&shape.some(v=>adjacent(v,p)));if(!pool.length)break;shape.push(pick(pool))}return shape}
+const count=ri(minCount,maxCount),shapeKey=a=>a.map(key).sort().join('|');
+const all=[];for(let mask=1;mask<(1<<region.length);mask++){
+const cells=region.filter((_,i)=>mask&(1<<i));
+if(cells.length!==count||!cells.some(c=>key(c)===key(corner)))continue;
+const reached=[corner],seen=new Set([key(corner)]);
+for(let i=0;i<reached.length;i++)for(const p of cells)if(!seen.has(key(p))&&adjacent(reached[i],p)){seen.add(key(p));reached.push(p)}
+if(seen.size===count)all.push(cells);
+}
+if(all.length<4)throw Error('Insufficient unique cube pieces');
+const candidates=[];while(candidates.length<4){const candidate=pick(all);if(!candidates.some(c=>shapeKey(c)===shapeKey(candidate)))candidates.push(candidate)}
+const correct=candidates[0];
+for(let i=3;i>0;i--){const j=ri(0,i);[candidates[i],candidates[j]]=[candidates[j],candidates[i]]}
+const answer=letters[candidates.findIndex(c=>shapeKey(c)===shapeKey(correct))];
+return {q:'Which group of small cubes fills the missing space?',a:answer,correct,candidates,shapeMode:true,size,pattern:'Missing Cube · '+d+' 3D block completion'};
+}
+function missingCubeEasy2x2(){
+const anchor=[1,0,1],key=p=>p.join(','),adj=(a,b)=>a.reduce((v,x,i)=>v+Math.abs(x-b[i]),0)===1;
+const all=[];for(let x=0;x<2;x++)for(let y=0;y<2;y++)for(let z=0;z<2;z++)all.push([x,y,z]);
+const shapes=[];
+for(let mask=0;mask<256;mask++){
+const cells=all.filter((_,i)=>mask&(1<<i));
+if(cells.length!==3||!cells.some(p=>key(p)===key(anchor)))continue;
+const visited=new Set([key(anchor)]),queue=[anchor];
+for(let i=0;i<queue.length;i++)for(const p of cells)if(!visited.has(key(p))&&adj(queue[i],p)){visited.add(key(p));queue.push(p)}
+if(visited.size===3)shapes.push(cells);
+}
+const norm=a=>a.map(key).sort().join('|'),candidates=[];
+while(candidates.length<4){const candidate=pick(shapes);if(!candidates.some(c=>norm(c)===norm(candidate)))candidates.push(candidate)}
+const correct=candidates[0];
+for(let i=3;i>0;i--){const j=ri(0,i);[candidates[i],candidates[j]]=[candidates[j],candidates[i]]}
+return {q:'Which group of small cubes completes the 2×2×2 cube?',a:letters[candidates.findIndex(c=>norm(c)===norm(correct))],correct,candidates,shapeMode:true,size:2,pattern:'Missing Cube · Easy · 2×2×2 block completion'};
+}
+function missingCubeTwoHoles(){
+const key=p=>p.join(','),adj=(a,b)=>a.reduce((n,v,i)=>n+Math.abs(v-b[i]),0)===1;
+const anchors=[[2,0,2],[0,2,2]],all=[];
+for(let x=0;x<3;x++)for(let y=0;y<3;y++)for(let z=0;z<3;z++)all.push([x,y,z]);
+const grow=(anchor,count,forbidden)=>{
+const cells=[anchor],used=new Set([key(anchor)]);
+while(cells.length<count){const pool=all.filter(p=>!used.has(key(p))&&!forbidden.has(key(p))&&cells.some(c=>adj(c,p)));
+if(!pool.length)return null;const next=pick(pool);cells.push(next);used.add(key(next))}
+return cells;
+};
+const norm=arr=>arr.map(key).sort().join('|');
+// Two separately located cavities, each comprising 3 to 5 small cubes.
+let first,second,attempts=0;
+do{
+first=grow(anchors[0],ri(3,5),new Set([key(anchors[1])]));
+const blocked=new Set(first.map(key));
+second=grow(anchors[1],ri(3,5),blocked);
+attempts++;
+}while((!first||!second||first.some(p=>second.some(v=>adj(p,v))))&&attempts<500);
+if(!first||!second||first.some(p=>second.some(v=>adj(p,v))))throw Error('Unable to generate two separated missing parts');
+const correct=[...first,...second],count=correct.length,candidates=[correct],occupied=new Set(correct.map(key));
+let tries=0;
+while(candidates.length<4&&tries++<1000){
+const replacement=correct.map(p=>p.slice()),part=ri(0,1),group=part?second:first,other=part?first:second;
+const anchor=group[0],index=(part?first.length:0)+ri(1,group.length-1);
+const available=all.filter(p=>!occupied.has(key(p))&&!other.some(o=>adj(o,p))&&group.some(g=>adj(g,p)));
+if(!available.length)continue;
+replacement[index]=pick(available);
+if(!candidates.some(c=>norm(c)===norm(replacement)))candidates.push(replacement);
+}
+// Preserve four options even if no same-size alternatives remain.
+while(candidates.length<4){const candidate=correct.slice(0,count-(candidates.length)).map(p=>p.slice());if(!candidates.some(c=>norm(c)===norm(candidate)))candidates.push(candidate)}
+for(let i=3;i>0;i--){const j=ri(0,i);[candidates[i],candidates[j]]=[candidates[j],candidates[i]]}
+return {q:'Two larger parts are missing. Which option fills both gaps?',a:letters[candidates.findIndex(c=>norm(c)===norm(correct))],correct,candidates,shapeMode:true,twoHoles:true,size:3,missingCounts:[first.length,second.length],pattern:'Missing Cube · Hard · Two large missing parts'};
+}
+function missingCubeColors(){
+const shuffled=CUBE_PALETTE.slice().sort(()=>Math.random()-.5);
+const correct=shuffled.slice(0,3),candidates=[correct.slice()];
+while(candidates.length<4){const candidate=correct.slice(),indices=[0,1,2].sort(()=>Math.random()-.5).slice(0,ri(1,2));for(const k of indices)candidate[k]=pick(shuffled.filter(c=>c!==candidate[k]));if(!candidates.some(x=>x.join('|')===candidate.join('|')))candidates.push(candidate)}
+for(let i=3;i>0;i--){const j=ri(0,i);[candidates[i],candidates[j]]=[candidates[j],candidates[i]]}
+return {q:'Which piece completes the cube?',a:letters[candidates.findIndex(c=>c.join('|')===correct.join('|'))],candidates,correct,pattern:'Missing Cube · Easy color matching'};
+}
+function shapeCubeSVG(q,whole,index=0){
+const NS='http://www.w3.org/2000/svg',svg=document.createElementNS(NS,'svg');
+svg.setAttribute('viewBox','0 0 330 320');svg.setAttribute('role','img');
+svg.setAttribute('aria-label',whole?(q.twoHoles?'Cube with two missing groups':(q.size===2?'2 by 2 by 2 cube with three missing small blocks':'Cube with missing blocks')):'Candidate group of blocks');
+svg.classList.add(whole?'cube-main-svg':'cube-option-svg');
+const size=q.size||3;const cells=whole?Array.from({length:size**3},(_,i)=>[i%size,Math.floor(i/size)%size,Math.floor(i/(size*size))]).filter(p=>!q.correct.some(c=>c.join()===p.join())):q.candidates[index];
+const unit=whole?(size===2?48:35):(size===2?45:36),ox=whole?165:110,oy=whole?(size===2?155:112):90;
+const P=(x,y,z)=>[ox+(x-y)*unit*.86,oy+(x+y)*unit*.5-z*unit];
+const occupied=new Set(cells.map(p=>p.join(','))),has=(x,y,z)=>occupied.has([x,y,z].join(','));
+const faces=[];
+const add=(corners,fill,depth)=>faces.push({corners,fill,depth});
+for(const [x,y,z] of cells){
+const p100=P(x+1,y,z),p010=P(x,y+1,z),p110=P(x+1,y+1,z);
+const p001=P(x,y,z+1),p101=P(x+1,y,z+1),p011=P(x,y+1,z+1),p111=P(x+1,y+1,z+1);
+if(!has(x,y,z+1))add([p001,p101,p111,p011],whole?'#c8d6e5':'#8caac8',x+y+z+1.0);
+if(!has(x+1,y,z))add([p100,p110,p111,p101],whole?'#819bb6':'#547ba3',x+y+z+.5);
+if(!has(x,y+1,z))add([p010,p110,p111,p011],whole?'#a7bdd2':'#7095ba',x+y+z+.5);
+}
+// Fit the SVG viewport to the actual visible geometry. The old fixed
+// 220x220 candidate viewport clipped tall and wide irregular pieces.
+const points=faces.flatMap(f=>f.corners);
+if(points.length){
+const xs=points.map(p=>p[0]),ys=points.map(p=>p[1]);
+const pad=whole?18:16;
+const left=Math.min(...xs)-pad,top=Math.min(...ys)-pad;
+const width=Math.max(...xs)-Math.min(...xs)+pad*2;
+const height=Math.max(...ys)-Math.min(...ys)+pad*2;
+svg.setAttribute('viewBox',`${left.toFixed(2)} ${top.toFixed(2)} ${width.toFixed(2)} ${height.toFixed(2)}`);
+svg.setAttribute('preserveAspectRatio','xMidYMid meet');
+svg.setAttribute('width','300');svg.setAttribute('height','270');
+}
+// Render surfaces in face-depth order, not entire blocks in block order.
+// This prevents rear vertical walls from being painted over foreground top faces.
+faces.sort((a,b)=>a.depth-b.depth);
+for(const f of faces){const el=document.createElementNS(NS,'polygon');
+el.setAttribute('points',f.corners.map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' '));
+el.setAttribute('fill',f.fill);el.setAttribute('stroke','#f8fafc');
+el.setAttribute('stroke-width','1.25');el.setAttribute('stroke-linejoin','round');
+svg.appendChild(el);
+}
+return svg;
+}
+function cubeSVG(q,whole,index=0){
+const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+svg.setAttribute('viewBox','0 0 300 245');svg.setAttribute('role','img');svg.setAttribute('aria-label',whole?'3D cube with a missing corner':'3D candidate piece '+letters[index]);
+svg.classList.add(whole?'cube-main-svg':'cube-option-svg');
+const faces=[
+{corners:[[55,72],[150,18],[245,72],[150,126]],missing:[1,1],color:q.correct[0]},
+{corners:[[55,72],[150,126],[150,224],[55,170]],missing:[1,0],color:q.correct[1]},
+{corners:[[150,126],[245,72],[245,170],[150,224]],missing:[0,0],color:q.correct[2]}
+];
+const colors=whole?q.correct:q.candidates[index];
+const point=(c,u,v)=>{const a=c[0],b=c[1],d=c[3];return [a[0]+u*(b[0]-a[0])+v*(d[0]-a[0]),a[1]+u*(b[1]-a[1])+v*(d[1]-a[1])]};
+const polygon=(points,color,stroke='#f8fafc')=>{const el=document.createElementNS('http://www.w3.org/2000/svg','polygon');el.setAttribute('points',points.map(p=>p.join(',')).join(' '));el.setAttribute('fill',color);el.setAttribute('stroke',stroke);el.setAttribute('stroke-width','2.8');el.setAttribute('stroke-linejoin','round');svg.appendChild(el)};
+faces.forEach((face,f)=>{
+if(whole){for(let u=0;u<2;u++)for(let v=0;v<2;v++){
+const pts=[point(face.corners,u/2,v/2),point(face.corners,(u+1)/2,v/2),point(face.corners,(u+1)/2,(v+1)/2),point(face.corners,u/2,(v+1)/2)];
+const hole=u===face.missing[0]&&v===face.missing[1];polygon(pts,hole?'#d9e1eb':colors[f],hole?'#8a9aaf':'#f8fafc');
+if(hole){const center=pts.reduce((a,p)=>[a[0]+p[0]/4,a[1]+p[1]/4],[0,0]);const txt=document.createElementNS('http://www.w3.org/2000/svg','text');txt.setAttribute('x',center[0]);txt.setAttribute('y',center[1]+…
+}}else polygon(face.corners,colors[f],'#f8fafc');
+});
+return svg;
+}
+function revealCube(card,q){const wrap=node('div','');wrap.className='cube-solution';wrap.appendChild(node('strong','Correct piece: '+q.a));wrap.appendChild(node('p',q.shapeMode?(q.twoHoles?'Both missing parts must be filled together. The two missing parts contain multiple small cubes.':'The selected connected group of small cubes fills the missing volume. Orientation is fixed.'):'The top, front and right faces must match the three surrounding faces of the cube.'));wrap.appendChild(q.shapeMode?shapeCubeSVG(q,false,letters.indexOf(q.a)):cubeSVG(q,false,letters.indexOf(q.a)));card.appendChild(wrap)}
+ 
+function options(o){if(o.deviation)return ['No-deviate','1 deviate','2 deviate','3 deviate','4 or more deviate'];let pool=[o.a];if(o.turn){let all=[45,90,135,180,225,270,315,360].flatMap(n=>[n+'R',n+'L']);all=all.filter(v=>v!==o.a);while(pool.length<4)pool.push(all.splice(ri(0,all.length-1),1)[0])}else if(o.a.includes('/')){let [n,d]=o.a.split('/').map(Number);pool.push(`${n+1}/${d}`,`${n}/${d+1}`,`${n+1}/${d+1}`)}else{let a=Number(o.a);while(pool.length<4){let v=String(a+pick([-1,1])*ri(1,Math.max(10,Math.floor(Math.abs(a)*.15))));if(!pool.includes(v))pool.push(v)}}for(let i=pool.length-1;i>0;i--){let j=ri(0,i);[pool[i],pool[j]]=[pool[j],pool[i]]}return pool}
+function generate(type,count,mode,patternGroup="all",specificPattern=""){const seen=new Set(),out=[];for(let i=0;i<count;i++){const cat=type==='Mixed Aptitude'?pick(categories.filter(c=>c!=='Mixed Aptitude')):type,d=mode==='Mixed'?(cat==='Number Series'&&patternGroup!=='all'?pick(levels.filter(level=>PATTERN_CATALOG[level].some(name=>patternMatch(name,patternGroup,specificPattern)))):pick(levels)):mode,fn={'Number Series':series,'Arithmetic':arithmetic,'Aircraft Turning':aircraft,'Deviation':deviation,'Missing Cube':missingCube}[cat];let o,attempt=0;do{o=cat==='Number Series'?fn(d,patternGroup,specificPattern):fn(d);attempt++}while(seen.has(cat+'|'+(cat==='Missing Cube'?JSON.stringify(o.correct)+'|'+JSON.stringify(o.candidates):o.q))&&attempt<500);if(seen.has(cat+'|'+(cat==='Missing Cube'?JSON.stringify(o.correct)+'|'+JSON.stringify(o.candidates):o.q))&&patternGroup==='all')throw Error('Could not generate unique questions');seen.add(cat+'|'+(cat==='Missing Cube'?JSON.stringify(o.correct)+'|'+JSON.stringify(o.candidates):o.q));o.category=cat;o.difficulty=d;o.options=cat==='Missing Cube'?o.candidates.map((_,j)=>'Piece '+(j+1)):options(o);o.answer='';o.responseSeconds=null;o.activeMs=0;out.push(o)}return out}
+function fractionContent(element,text){const re=/(\d+)\/(\d+)/g;let last=0,m,found=false;while((m=re.exec(text))!==null){found=true;if(m.index>last)element.appendChild(document.createTextNode(text.slice(last,m.index)));const frac=node('span','');frac.className='fraction';frac.setAttribute('aria-label',m[1]+' over '+m[2]);const num=node('span',m[1]),den=node('span',m[2]);num.className='num';den.className='den';frac.append(num,den);element.appendChild(frac);last=re.lastIndex}if(!found){element.textContent=text}else if(last<text.length){element.appendChild(document.createTextNode(text.slice(last)))}}
+ 
+// Time spent actively viewing each unanswered card (rather than between clicks).
+function switchActiveQuestion(next){
+const now=performance.now();
+if(activeQuestion>=0&&activeSince>0&&exam[activeQuestion])exam[activeQuestion].activeMs=(exam[activeQuestion].activeMs||0)+Math.max(0,now-activeSince);
+activeQuestion=next;activeSince=next>=0?now:0;
+}
+function chooseActiveQuestion(){
+if(!running||document.hidden||!document.hasFocus()){switchActiveQuestion(-1);return}
+const cards=[...$('questions').children];let best=-1,bestScore=0;
+cards.forEach((card,i)=>{if(exam[i].answer)return;const r=card.getBoundingClientRect(),height=Math.min(r.bottom,innerHeight)-Math.max(r.top,0);
+if(height<=0)return;const visible=Math.min(1,height/Math.max(1,r.height));
+const center=Math.abs((r.top+r.bottom)/2-innerHeight/2),score=visible*1000-center/Math.max(1,innerHeight);
+if(score>bestScore){bestScore=score;best=i}});
+if(best!==activeQuestion)switchActiveQuestion(best);
+}
+function startQuestionTracking(){
+switchActiveQuestion(-1);
+if(visibilityObserver){visibilityObserver.disconnect();visibilityObserver=null}
+if(typeof IntersectionObserver==='function'){
+visibilityObserver=new IntersectionObserver(()=>chooseActiveQuestion(),{threshold:[0,.25,.5,.75,1]});
+[...$('questions').children].forEach(card=>visibilityObserver.observe(card));
+}
+requestAnimationFrame(chooseActiveQuestion);
+}
+window.addEventListener('scroll',()=>{if(running)chooseActiveQuestion()},{passive:true});
+window.addEventListener('resize',()=>{if(running)chooseActiveQuestion()});
+document.addEventListener('visibilitychange',()=>{if(running)chooseActiveQuestion()});
+window.addEventListener('blur',()=>{if(running)switchActiveQuestion(-1)});
+window.addEventListener('focus',()=>{if(running)chooseActiveQuestion()});
+function renderExam(){const body=$('questions');body.replaceChildren();exam.forEach((q,i)=>{const card=node('article','');card.className='q-card';const top=node('div','');top.className='q-top';const no=node('span',`Question ${String(i+1).padStart(2,'0')}`);no.className='q-number';top.appendChild(no);for(const label of [q.category,q.difficulty]){const badge=node('span',label);badge.className='q-badge '+(label===q.difficulty?label:'');top.appendChild(badge)}card.appendChild(top);const prompt=node('div','');prompt.className='q-prompt';if(q.category==='Number Series')fractionContent(prompt,q.q);else prompt.textContent=q.q;card.appendChild(prompt);if(q.category==='Missing Cube'){const puzzle=node('div','');puzzle.className='cube-puzzle';puzzle.appendChild(q.shapeMode?shapeCubeSVG(q,true):cubeSVG(q,true));card.appendChild(puzzle)}const instruction=node('div','Select one answer');instruction.className='q-instruction';card.appendChild(instruction);const choices=node('div','');choices.className='q-options';q.options.forEach((option,j)=>{if(!option)return;const btn=node('button','');btn.type='button';btn.className='q-option';btn.setAttribute('aria-pressed','false');btn.setAttribute('aria-label',`Question ${i+1}, option ${letters[j]}: ${option}`);const letter=node('span',letters[j]);letter.className='opt-letter';btn.appendChild(letter);const optionText=node('span','');if(q.category==='Number Series')fractionContent(optionText,option);else optionText.textContent=q.category==='Missing Cube'?'':option;if(q.category==='Missing Cube'){optionText.appendChild(q.shapeMode?shapeCubeSVG(q,false,j):cubeSVG(q,false,j));btn.classList.add('cube-choice')}btn.appendChild(optionText);btn.addEventListener('click',()=>{if(!running)return;if(!q.answer){switchActiveQuestion(-1);q.responseSeconds=Math.round((q.activeMs||0)/100)/10;q.answeredAt=Date.now()}q.answer=letters[j];choices.querySelectorAll('.q-option').forEach(c=>{const active=c===btn;c.classList.toggle('selected',active);c.setAttribute('aria-pressed',String(active))});card.classList.add('answered-card');chooseActiveQuestion();$('answered').textContent=exam.filter(x=>x.answer).length+' / '+exam.length});choices.appendChild(btn)});card.appendChild(choices);const result=node('div','');result.className='q-result';card.appendChild(result);body.appendChild(card)});startQuestionTracking()}
+function revealDeviation(card,q){if(q.category!=='Deviation')return;const parts=q.q.split(/\s+\|\s+/);if(parts.length!==2)return;const [left,right]=parts,prompt=card.querySelector('.q-prompt');prompt.replaceChildren();for(let side=0;side<2;side++){const text=side?right:left,other=side?left:right;for(let i=0;i<text.length;i++){const span=node('span',text[i]);if(text[i]!==other[i])span.className='deviation-diff';prompt.appendChild(span)}if(!side)prompt.appendChild(node('span',' | '))}const legend=node('div','Red highlighted characters show the differences between both strings.');legend.className='deviation-legend';prompt.after(legend)}
+function revealSeries(card,q){if(q.category!=='Number Series')return;const box=node('section','');box.className='series-explain';box.appendChild(node('strong','Pattern: '+(q.pattern||'Number sequence')));box.appendChild(node('p',q.explanation||'Follow the number sequence.'));const line=node('div','');fractionContent(line,q.q.replace(/\?$/,q.a));box.appendChild(line);box.appendChild(node('p','Correct next term: '+q.a));card.appendChild(box)}
+function revealAircraft(card,q){if(q.category!=='Aircraft Turning')return;const match=q.q.match(/^([↑↗→↘↓↙←↖])\s*:\s*(.*?)\s*,\s*\?\s*:\s*([↑↗→↘↓↙←↖])$/);if(!match)return;const start=arrows.indexOf(match[1]),cmds=match[2].split(/\s*,\s*/),steps=[...cmds,q.a];let dir=start;const wrap=node('section','');wrap.className='turn-explain';wrap.appendChild(node('h4','Rotation walkthrough · Correct answer: '+q.a));const track=node('div','');track.className='turn-track';const add=(label,index,final=false)=>{const step=node('div','');step.className='turn-step'+(final?' final':'');const icon=node('div',arrows[index]);icon.className='turn-arrow';step.appendChild(icon);step.appendChild(node('small',label));track.appendChild(step)};add('Start',dir);steps.forEach((turn,i)=>{const degrees=Number(turn.slice(0,-1)),sign=turn.endsWith('R')?1:-1;dir=((dir+sign*(degrees/45))%8+8)%8;track.appendChild(node('span','→'));track.lastChild.className='turn-separator';add((i===steps.length-1?'Answer: ':'')+turn,dir,i===steps.length-1)});wrap.appendChild(track);wrap.appendChild(node('div','R = clockwise · L = counterclockwise · Final direction: '+arrows[dir]+' · Target: '+match[3]));wrap.lastChild.className='turn-note';card.appendChild(wrap)}
+function finish(){if(!running)return;switchActiveQuestion(-1);running=false;if(visibilityObserver){visibilityObserver.disconnect();visibilityObserver=null}clearInterval(ticker);$('timer').textContent=fmt(Math.max(0,timeLimit-Math.floor((Date.now()-started)/1000)));const seconds=Math.min(timeLimit,Math.floor((Date.now()-started)/1000)),correct=exam.filter(q=>q.answer&&(q.category==='Missing Cube'?q.answer===q.a:q.options[letters.indexOf(q.answer)]===q.a)).length,total=exam.length,score=correct/total,result=score>=.7?'PASS':'FAIL',record={date:new Date().toISOString(),type:examType,total,correct,wrong:total-correct,percent:score,avg:avgfmt(seconds/total),seconds,result};const details=exam.map(q=>({category:q.category,pattern:q.pattern||q.category,difficulty:q.difficulty,correct:!!(q.answer&&(q.category==='Missing Cube'?q.answer===q.a:q.options[letters.indexOf(q.answer)]===q.a)),answered:!!q.answer,responseSeconds:q.responseSeconds===null?Math.round((q.activeMs||0)/100)/10:q.responseSeconds,question:q.q}));record.details=details;lastWrong=exam.filter((q,i)=>!details[i].correct).map(q=>({category:q.category,pattern:q.pattern||q.category,difficulty:q.difficulty}));history.push(record);persist();$('submit').disabled=true;$('summary').replaceChildren();[['Correct',correct],['Wrong',total-correct],['Percent',pct(score)],['Avg Time/Question',record.avg],['Total Seconds',seconds],['Result',result]].forEach(([k,v])=>{const badge=node('span',`${k}: ${v}`);if(k==='Result')badge.classList.add('exam-result-status',result==='PASS'?'result-pass':'result-fail');$('summary').appendChild(badge)});$('result').style.display='block';[...$('questions').children].forEach((card,i)=>{const q=exam[i],ok=q.answer&&(q.category==='Missing Cube'?q.answer===q.a:q.options[letters.indexOf(q.answer)]===q.a),box=card.querySelector('.q-result');box.textContent=(ok?'✓ Correct':'✕ Wrong')+' · Correct answer: '+letters[(q.category==='Missing Cube'?letters.indexOf(q.a):q.options.indexOf(q.a))]+(q.category==='Missing Cube'?'': ' ('+q.a+')');box.className='q-result '+(ok?'good':'bad');card.querySelectorAll('.q-option').forEach(btn=>btn.disabled=true);revealDeviation(card,q);revealAircraft(card,q);revealSeries(card,q)});renderTimeAnalysis(details);$('retryWrong').disabled=lastWrong.length===0;$('retryInfo').textContent=lastWrong.length+' incorrect / unanswered patterns available';renderTimeAnalysis(details);$('retryWrong').disabled=lastWrong.length===0;$('retryInfo').textContent=lastWrong.length+' incorrect / unanswered patterns available';renderStats();$('result').scrollIntoView({behavior:'smooth'})}
+ 
+function renderTimeAnalysis(details){
+const body=$('timeRows');body.replaceChildren();
+details.forEach((d,i)=>{const tr=node('tr','');const interval=Number.isFinite(d.responseSeconds)?d.responseSeconds.toFixed(1)+' s'+(d.answered?'':' (unanswered)'):'—';
+[i+1,d.pattern,d.difficulty,d.correct?'Correct':d.answered?'Wrong':'Unanswered',interval].forEach(v=>cell(tr,v));
+const status=d.correct?'correct':d.answered?'wrong':'unanswered';tr.classList.add('answer-'+status);tr.children[3].classList.add('answer-status');
+if(Number.isFinite(d.responseSeconds)&&d.responseSeconds>20)tr.children[4].classList.add('time-slow');body.appendChild(tr)});
+}
+function renderPatternStats(){
+const groups=new Map();for(const h of history){if(!Array.isArray(h.details))continue;
+for(const d of h.details){if(!d||typeof d.pattern!=='string')continue;const key=(d.category||'Other')+'|'+d.pattern;
+if(!groups.has(key))groups.set(key,{category:d.category||'Other',pattern:d.pattern,total:0,answered:0,correct:0,time:0,timeCount:0});
+const g=groups.get(key);g.total++;if(d.answered)g.answered++;if(d.correct)g.correct++;
+if(Number.isFinite(d.responseSeconds)&&d.responseSeconds>=0){g.time+=d.responseSeconds;g.timeCount++}}}
+const body=$('patternStats');body.replaceChildren();
+[...groups.values()].sort((a,b)=>(a.correct/a.total)-(b.correct/b.total)||b.total-a.total).forEach(g=>{
+const tr=node('tr','');const accuracy=g.correct/g.total;
+[g.category,g.pattern,g.answered+' / '+g.total,g.correct,pct(accuracy),g.timeCount?(g.time/g.timeCount).toFixed(1)+' s':'—'].forEach(v=>cell(tr,v));
+if(accuracy<.6)tr.className='low-accuracy';else if(accuracy>=.8)tr.className='high-accuracy';body.appendChild(tr)});
+if(!groups.size){const tr=node('tr','');const td=node('td','No question-level results yet. Complete an exam to populate this dashboard.');td.colSpan=6;tr.appendChild(td);body.appendChild(tr)}
+}
+function generateWrongPractice(){
+if(running){alert('Finish the current exam before practicing wrong patterns.');return}
+if(!lastWrong.length){alert('No wrong patterns available from the last exam.');return}
+const specs=lastWrong.slice(0,30),newQuestions=[];
+for(const spec of specs){let q;
+try{
+if(spec.category==='Number Series')q=series(spec.difficulty,'specific',spec.pattern);
+else q=({'Arithmetic':arithmetic,'Aircraft Turning':aircraft,'Deviation':deviation,'Missing Cube':missingCube})[spec.category](spec.difficulty);
+if(!q)continue;q.category=spec.category;q.difficulty=spec.difficulty;q.options=q.category==='Missing Cube'?q.candidates.map((_,j)=>'Piece '+(j+1)):options(q);q.answer='';q.responseSeconds=null;q.activeMs=0;newQuestions.push(q)
+}catch(e){console.warn('Skipping pattern:',spec.pattern,e)}}
+if(!newQuestions.length){alert('Unable to create practice questions.');return}
+clearInterval(ticker);switchActiveQuestion(-1);running=false;exam=newQuestions;examType='Wrong Pattern Practice';timeLimit=exam.length*Number($('perQuestion').value||15);
+renderExam();$('examtype').textContent=examType;$('answered').textContent='0 / '+exam.length;
+$('timer').textContent=fmt(timeLimit);$('test').style.display='block';$('result').style.display='none';$('submit').disabled=false;
+started=Date.now();lastAnswerAt=started;running=true;requestAnimationFrame(chooseActiveQuestion);
+ticker=setInterval(()=>{if(!running)return;const elapsed=Math.floor((Date.now()-started)/1000);$('timer').textContent=fmt(Math.max(0,timeLimit-elapsed));if(elapsed>=timeLimit){finish();alert('Time Up')}},250);
+$('test').scrollIntoView({behavior:'smooth'});
+}
+$('retryWrong').addEventListener('click',generateWrongPractice);
+
+function updateHomeDashboard(){
+const count=history.length;
+$('homeExams').textContent=count;
+$('homeAccuracy').textContent=pct(count?history.reduce((sum,h)=>sum+(Number(h.percent)||0),0)/count:0);
+$('homePass').textContent=pct(count?history.filter(h=>h.result==='PASS').length/count:0);
+const groups=new Map();
+history.forEach(h=>{if(!Array.isArray(h.details))return;h.details.forEach(d=>{
+if(!d||!d.pattern)return;
+const key=(d.category||'Other')+'|'+d.pattern;
+if(!groups.has(key))groups.set(key,{pattern:d.pattern,total:0,correct:0});
+const group=groups.get(key);group.total++;if(d.correct)group.correct++;
+})});
+const weak=[...groups.values()].filter(g=>g.total>=2).sort((a,b)=>a.correct/a.total-b.correct/b.total||b.total-a.total)[0];
+$('homeRecommendation').textContent=weak?'Recommended: '+weak.pattern+' · '+pct(weak.correct/weak.total)+' accuracy':
+(count?'Keep practicing to unlock pattern recommendations.':'Complete an exam to see your recommended pattern.');
+}
+function renderStats(){const data=history,stat=a=>({n:a.length,avg:a.length?a.reduce((s,x)=>s+x.percent,0)/a.length:0,best:a.length?Math.max(...a.map(x=>x.percent)):0,worst:a.length?Math.min(...a.map(x=>x.percent)):0,pass:a.length?a.filter(x=>x.result==='PASS').length/a.length:0});const all=stat(data);$('overall').replaceChildren();[['Total Exams',all.n],['Average Score',pct(all.avg)],['Best Score',pct(all.best)],['Worst Score',pct(all.worst)],['Pass Rate',pct(all.pass)]].forEach(([k,v])=>$('overall').appendChild(node('span',`${k}: ${v}`)));$('stats').replaceChildren();categories.forEach(c=>{let s=stat(data.filter(x=>x.type===c)),tr=node('tr','');[c,s.n,pct(s.avg),pct(s.best),pct(s.worst),pct(s.pass)].forEach(x=>cell(tr,x));$('stats').appendChild(tr)});$('history').replaceChildren();data.slice().reverse().forEach(h=>{let tr=node('tr','');[new Date(h.date).toLocaleString(),h.type,h.total,h.correct,h.wrong,pct(h.percent),h.avg,h.seconds,h.result].forEach(x=>cell(tr,x));tr.lastElementChild.className=h.result==='PASS'?'good':'bad';$('history').appendChild(tr)});renderPatternStats();updateHomeDashboard()}
+$('start').addEventListener('click',()=>{if(running&&!confirm('Discard the current exam?'))return;let n=Number($('count').value),per=Number($('perQuestion').value);if(!Number.isInteger(n)||n<1||n>30){alert('Enter 1 to 30 questions');return}if(!Number.isInteger(per)||per<1||per>3600){alert('Enter seconds per question from 1 to 3600');return}switchActiveQuestion(-1);running=false;timeLimit=n*per;examType=$('type').value;const mode=$('mode').value;try{exam=generate(examType,n,mode,$('patternGroup').value,$('specificPattern').value)}catch(e){alert(e.message);return}renderExam();$('examtype').textContent=examType+' · '+mode+(examType==='Number Series'?' · '+$('patternGroup').selectedOptions[0].text:'');$('answered').textContent='0 / '+exam.length;$('timer').textContent=fmt(timeLimit);$('test').style.display='block';$('result').style.display='none';$('submit').disabled=false;started=Date.now();lastAnswerAt=started;running=true;requestAnimationFrame(chooseActiveQuestion);clearInterval(ticker);ticker=setInterval(()=>{if(!running)return;let s=Math.floor((Date.now()-started)/1000);$('timer').textContent=fmt(Math.max(0,timeLimit-s));if(s>=timeLimit){finish();alert('Time Up')}},250);$('test').scrollIntoView({behavior:'smooth'})});$('submit').addEventListener('click',()=>{if(running)finish()});$('clear').addEventListener('click',()=>{if(confirm('Delete all exam history?')){history=[];persist();renderStats()}});function download(name,text,mime){const a=document.createElement('a'),url=URL.createObjectURL(new Blob([text],{type:mime}));a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)}$('backup').addEventListener('click',()=>download('aptitude-history.json',JSON.stringify(history,null,2),'application/json'));$('export').addEventListener('click',()=>{let rows=[['DateTime','ExamType','Questions','Correct','Wrong','Percent','Avg Time','Total Seconds','Result'],...history.map(h=>[h.date,h.type,h.total,h.correct,h.wrong,pct(h.percent),h.avg,h.seconds,h.result])];download('aptitude-history.csv','\ufeff'+rows.map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\r\n'),'text/csv;charset=utf-8')});$('restore').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text());if(!Array.isArray(data)||!data.every(x=>x&&typeof x.type==='string'&&typeof x.percent==='number'&&typeof x.date==='string'))throw Error('Invalid history format');if(confirm('Replace existing history with this backup?')){history=data;persist();renderStats()}}catch(err){alert('Cannot restore: '+err.message)}e.target.value=''});renderStats()})();
+</script></body></html>
+
  
  
 
