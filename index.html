@@ -341,7 +341,7 @@ faces.forEach((face,f)=>{
 if(whole){for(let u=0;u<2;u++)for(let v=0;v<2;v++){
 const pts=[point(face.corners,u/2,v/2),point(face.corners,(u+1)/2,v/2),point(face.corners,(u+1)/2,(v+1)/2),point(face.corners,u/2,(v+1)/2)];
 const hole=u===face.missing[0]&&v===face.missing[1];polygon(pts,hole?'#d9e1eb':colors[f],hole?'#8a9aaf':'#f8fafc');
-if(hole){const center=pts.reduce((a,p)=>[a[0]+p[0]/4,a[1]+p[1]/4],[0,0]);const txt=document.createElementNS('http://www.w3.org/2000/svg','text');txt.setAttribute('x',center[0]);txt.setAttribute('y',center[1]+…
+if(hole){const center=pts.reduce((a,p)=>[a[0]+p[0]/4,a[1]+p[1]/4],[0,0]);const txt=document.createElementNS('http://www.w3.org/2000/svg','text');txt.setAttribute('x',center[0]);txt.setAttribute('y',center[1]+6);txt.setAttribute('text-anchor','middle');txt.setAttribute('font-size','20');txt.setAttribute('font-weight','700');txt.setAttribute('fill','#62748c');txt.textContent='?';svg.appendChild(txt)}
 }}else polygon(face.corners,colors[f],'#f8fafc');
 });
 return svg;
