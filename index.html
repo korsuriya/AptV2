@@ -188,8 +188,6 @@ Hard:[
 const interleave=(schedule,kindA,kindB)=>()=>{
 const make=(kind)=>{
 const start=ri(1,6),step=ri(2,5),ratio=ri(2,3),base=ri(1,3);
-if(d==='Medium')for(const kind of ['improper','reduced'])patterns.Medium.push([kind==='improper'?'Improper fractions':'Reduced fractions',()=>{const v=fractionAdvanced(kind);return [v.values.slice(0,4),v.values[4],v.rule]}]);
-if(d==='Hard')for(const kind of ['mixed','alternate'])patterns.Hard.push([kind==='mixed'?'Mixed numbers':'Mixed and improper fractions',()=>{const v=fractionAdvanced(kind);return [v.values.slice(0,4),v.values[4],v.rule]}]);
 if(kind==='Arithmetic')return {at:i=>start+i*step,desc:`Arithmetic: start ${start}, +${step}`};
 if(kind==='Geometric')return {at:i=>start*ratio**i,desc:`Geometric: start ${start}, ×${ratio}`};
 if(kind==='Square')return {at:i=>(base+i)**2,desc:`Squares: (${base}+n)²`};
@@ -216,6 +214,8 @@ patterns.Hard.push(
 ['Interleaved A-A-B: Square + Arithmetic',interleave(['A','A','B'],'Square','Arithmetic')],
 ['Interleaved A-B-A-B: Cube + Geometric',interleave(['A','B','A','B'],'Cube','Geometric')]
 );
+if(d==='Medium')for(const kind of ['improper','reduced'])patterns.Medium.push([kind==='improper'?'Improper fractions':'Reduced fractions',()=>{const v=fractionAdvanced(kind);return [v.values.slice(0,4),v.values[4],v.rule]}]);
+if(d==='Hard')for(const kind of ['mixed','alternate'])patterns.Hard.push([kind==='mixed'?'Mixed numbers':'Mixed and improper fractions',()=>{const v=fractionAdvanced(kind);return [v.values.slice(0,4),v.values[4],v.rule]}]);
 const selected=patterns[d].filter(([name])=>patternMatch(name,patternGroup,specificPattern));
 if(!selected.length)throw Error('No patterns available for the selected difficulty. Choose another difficulty or pattern.');
 const [name,make]=pick(selected);const [values,answer,rule]=make();return {q:values.join(',')+',?',a:String(answer),pattern:name,explanation:rule,sequence:values};
